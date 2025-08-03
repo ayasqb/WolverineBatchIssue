@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "BatchProcessingDurable": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
