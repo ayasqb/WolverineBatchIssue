@@ -37,7 +37,11 @@ var builder = Host.CreateDefaultBuilder(args)
         opts.ListenToKafkaTopic(Topic)
         .UseDurableInbox();
 
-        //Issue1
+        // -- Issue 1: Batching with KafkaMessage<T> wrapper causes handler not to trigger --
+        // To reproduce the issue, uncomment this block and use a handler like:
+        // public Task Handle(KafkaMessage<TelemetryData>[] messages) { ... }
+        // You may observe that messages are received but the handler is not invoked.
+
         //opts.BatchMessagesOf<KafkaMessage<TelemetryData>>(batch =>
         //{
         //    batch.BatchSize = 100;
@@ -62,7 +66,7 @@ var builder = Host.CreateDefaultBuilder(args)
 var host = builder.Build();
 await host.StartAsync();
 
-// Send 10 sample messages to Kafka
+// Send 200 sample messages to Kafka
 var bus = host.Services.GetRequiredService<IMessageBus>();
 
 for (int i = 0; i < 200; i++)
